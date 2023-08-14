@@ -30,6 +30,17 @@ src/
 
 Tendremos dos carpetas base core y adapters
 
-Core
+#### Core
 
-Es una carpeta donde contendremos toda la logica del codigo
+Es una carpeta donde contendremos toda la logica del negocio la cual tiene 3 carpetas cada una razon de ser
+
+- Entities: son las entidades base del core del negocio
+- Services: es donde queda almacenada toda la logica del negocio
+- Repositories: son interfaces que son usadas para definir la manera de consultar o modificar datos
+
+#### Adapters
+
+En esta carpeta encontraremos la zona donde podremos definir de la entrada y salida de los datos
+
+- Routes: es la definicion de las rutas de la api
+- Repositorio: Definomos la manera a guardar o consultar los datos tomando en cuenta la implementacion desde core
