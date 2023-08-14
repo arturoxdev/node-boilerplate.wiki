@@ -73,3 +73,36 @@ export const UserParser = ({
 ```
 
 **NOTA: como puedes ver estamos usando la entidad type que hicimos con zod para definir la entidad de mongoose**
+
+
+### Crear Repositorio
+
+Para crear un repositorio para insertar datos a mongodb desarrollamos una herramienta que nos hace de una manera facil la creacion de repositorios hacia mongo, para esto solo tendremos que ir al archivo _src/adapters/repositories/index.ts_
+
+
+agregar en la interfaz de repositorios al usuario
+
+```typescript
+export interface Repositories {
+    userModel: MongoDBRepository<UserDocument>
+}
+```
+el userDocument es el definido en el schema de mongo
+
+Dentro de la funcion getRepositories inicializar el repositorio con la entidad 
+
+```typescript
+    const orderModel = new MongoDBRepository<OrderDocument>(
+        'order',
+        orderSchema
+    )
+
+```
+
+y como ultimo devolver el repositorio iniciado
+
+```typescript
+    return {
+        userModel
+    }
+```
