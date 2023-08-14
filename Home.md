@@ -2,6 +2,7 @@
 
 La estructura del repositorio es la siguiente
 
+```
 src/
 ├── adapters/
 │   ├── routes/
@@ -22,3 +23,4 @@ src/
 │       ├── OrderService.ts
 │       └── ...
 └── main.ts
+```
