@@ -106,3 +106,114 @@ y como ultimo devolver el repositorio iniciado
         userModel
     }
 ```
+
+
+### Crear Servicio
+
+Ahora ya estamos listos para agregar la logica del negocio, para esto crearemos un user.service dentro de la carpeta _src/core/services_
+
+```
+import { User } from '../entities/user.entity'
+import { Repositories } from 'adapters/repositories'
+import { CoreError } from 'core/utils/Errors'
+import { ILogger } from 'logger/Logger'
+
+export class UserService {
+    constructor(
+        private readonly logger: ILogger,
+        private readonly repositories: Repositories
+    ) {}
+
+    async create(user: CreateUser, wallet: boolean = false) {
+        const log = this.logger.child({ function: 'save' })
+        log.info('creating user')
+        const userExists = await this.repositories.userModel.searchOne({
+            email: user.email,
+        })
+        if (userExists) {
+            log.error({ user }, 'usuario existente')
+            throw new CoreError('ALREADY_EXIST', `El usuario ya existe`)
+        }
+        const newUser = await this.repositories.userModel.create({
+            ...user
+        })
+        return newUser
+    }
+
+}
+
+```
+
+una vez creado lo agregamos al index.ts dentro de la misma carpeta de services
+
+```
+import { UserService } from './user.service'
+import { Repositories } from 'adapters/repositories'
+import { ILogger } from 'logger/Logger'
+
+export interface Services {
+    user: UserService
+}
+export const getServices = (
+    logger: ILogger,
+    repository: Repositories
+): Services => {
+   
+    const user = new UserService(logger, repository)
+ 
+    return {      
+        user,
+    }
+}
+
+```
+
+y listo ahora podremos usarlo en nustros controladores
+
+### Enpoint
+
+Ahora como ultimo paso crearemos un enpoint, para esto iremos a la carpeta _src/adapter/routes_ y crearemos una carpeta _user/createUser.ts_ y agregaremos el sigueinte codigo
+
+```
+import { taggedEndpointsFactory } from 'adapters/config/http/EndpointFactory'
+import { services } from 'app'
+import { UserSchema } from 'core/entities/user.entity'
+import { withMeta } from 'express-zod-api'
+
+export const userCreate = taggedEndpointsFactory.build({
+    tag: 'users',
+    method: 'post',
+    shortDescription: 'Creacion de usuarios',
+    description: 'Creacion de usuarios',
+    input: withMeta(CreateUser),
+    output: withMeta(UserSchema),
+    handler: async ({ input, options, logger }) => {
+        logger.debug('Options1:', options)
+        const userCreated = await services.user.create(input, true)
+        return userCreated
+    },
+})
+
+```
+
+Como podemos ver solo necesitamos llamar al servicio y pasarle el input ya que el framework se encargara de validarlos y tiparlos al tipo de dato necesario
+
+
+Por ultimo agregamos la ruta dentro de _src/adapters/routes/index.ts_
+
+
+```typescript
+import { userCreate } from './user/create'
+import { DependsOnMethod, Routing } from 'express-zod-api'
+
+export const routing: Routing = {
+    v1: {
+        user: {
+            '': new DependsOnMethod({
+                post: userCreate,
+            }),
+        },
+    },
+}
+
+```
