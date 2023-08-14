@@ -38,7 +38,7 @@ export type CreateUser = z.infer<typeof CreateUserSchema>
 
 y ahora solo faltaria crear la entidad para mongo. para eso la crearemos en la ruta _src/adapters/config/mongo/schemas_ y lo crearemos de la siguiente manera
 
-```
+```typescript
 import { User } from 'core/entities/user.entity'
 import { Document, Schema, model } from 'mongoose'
 
