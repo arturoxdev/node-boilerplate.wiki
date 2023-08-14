@@ -27,7 +27,7 @@ Nota: se esta usando la [Libreria zod](https://zod.dev/) para la validacion de d
 
 Apartir de esta entidad crearemos un DTO (data transfer object) para la creacion del usuario
 
-```
+```typescript
 export const CreateUserSchema = UserSchema.omit({
     id: true,
 })
