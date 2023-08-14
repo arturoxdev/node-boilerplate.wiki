@@ -12,7 +12,7 @@ src/
 │       ├── OrderRepository.ts
 │       └── ...
 ├── core/
-|		|	
+|   |			
 │   ├── entities/
 │   │   ├── Order.ts
 │   │   └── ...
