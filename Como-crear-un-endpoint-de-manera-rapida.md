@@ -10,7 +10,7 @@ Para crear un endpoint tenemos que implementar una serie de logica por detras, p
 
 En la carpeta _src/core/entities_ crearemos una nueva entidad para este ejemplo sera usuario
 
-```
+```typescript
 import { z } from 'zod'
 
 export const UserSchema = z.object({
